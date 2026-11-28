@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>India Paper Trading</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brandmark">₹</span><div><strong>TradeSim India</strong><small>BSE · NSE · MCX</small></div></div>
+  <div class="status"><span class="dot"></span> PAPER MODE <span class="badge">SIMULATED DATA</span></div>
+</header>
+<main>
+  <section class="hero"><div><p class="eyebrow">VIRTUAL TRADING TERMINAL</p><h1>Practice the markets.<br><span>Risk no real money.</span></h1><p class="sub">A local paper-trading workspace for Indian equities and commodity futures.</p></div>
+    <div class="hero-note"><b>₹10,00,000</b><small>Starting virtual balance</small></div>
+  </section>
+  <section class="metrics">
+    <article class="metric"><label>ACCOUNT EQUITY</label><strong id="equity">₹—</strong><small>Cash + holdings value</small></article>
+    <article class="metric"><label>AVAILABLE CASH</label><strong id="cash">₹—</strong><small>Ready to deploy</small></article>
+    <article class="metric"><label>OPEN P&amp;L</label><strong id="pnl">₹—</strong><small>Unrealized holdings P&amp;L</small></article>
+    <article class="metric"><label>HOLDINGS VALUE</label><strong id="mv">₹—</strong><small>Marked to simulated price</small></article>
+  </section>
+  <div class="layout">
+    <section class="panel market-panel">
+      <div class="panel-head"><div><h2>Market watch</h2><p>Indicative prices · simulated ticks</p></div>
+        <div class="tabs"><button class="tab active" data-ex="ALL">All</button><button class="tab" data-ex="NSE">NSE</button><button class="tab" data-ex="BSE">BSE</button><button class="tab" data-ex="MCX">MCX</button></div>
+      </div>
+      <div class="table-wrap"><table><thead><tr><th>Instrument</th><th>Exchange</th><th>Last price</th><th>Change</th><th></th></tr></thead><tbody id="quotes"><tr><td colspan="5">Loading market watch…</td></tr></tbody></table></div>
+    </section>
+    <section class="panel order-panel">
+      <div class="panel-head"><div><h2>Place paper order</h2><p>Market order · instant simulated fill</p></div><span class="order-icon">↗</span></div>
+      <form id="orderForm">
+        <label>Exchange<select id="exchange"><option>NSE</option><option>BSE</option><option>MCX</option></select></label>
+        <label>Instrument<select id="symbol"></select></label>
+        <div class="side-switch"><button type="button" class="side active buy" data-side="BUY">BUY</button><button type="button" class="side sell" data-side="SELL">SELL</button></div>
+        <label>Quantity<input id="quantity" type="number" min="1" step="1" value="1" required></label>
+        <div class="order-estimate"><span>Estimated order value</span><b id="estimate">₹—</b></div>
+        <button class="submit" type="submit" id="submitBtn">BUY / PLACE PAPER ORDER</button>
+        <p class="fineprint">Orders are simulated locally. No broker connection or real trade is placed.</p>
+      </form>
+    </section>
+  </div>
+  <section class="panel holdings-panel">
+    <div class="panel-head"><div><h2>Positions &amp; holdings</h2><p>Your open paper positions</p></div><button class="ghost" id="resetBtn">Reset paper account</button></div>
+    <div class="table-wrap"><table><thead><tr><th>Instrument</th><th>Exchange</th><th>Qty</th><th>Avg. price</th><th>LTP</th><th>Market value</th><th>P&amp;L</th></tr></thead><tbody id="holdings"><tr><td colspan="7" class="empty">No holdings yet. Select an instrument and place a paper order.</td></tr></tbody></table></div>
+  </section>
+  <section class="panel orders-panel">
+    <div class="panel-head"><div><h2>Recent orders</h2><p>Latest simulated executions</p></div></div>
+    <div class="table-wrap"><table><thead><tr><th>Time</th><th>Instrument</th><th>Exchange</th><th>Side</th><th>Qty</th><th>Fill price</th><th>Status</th></tr></thead><tbody id="orders"><tr><td colspan="7" class="empty">No orders placed.</td></tr></tbody></table></div>
+  </section>
+  <footer><span>TradeSim India · Educational paper trading</span><span>Demo prices are not live exchange quotes.</span></footer>
+</main>
+<div id="toast" role="status"></div>
+<script src="/static/app.js"></script>
+</body></html>
