@@ -1,61 +1,8 @@
-name: Build Android APK
-
-on:
-  workflow_dispatch:
-  push:
-
-permissions:
-  contents: read
-
-jobs:
-  build:
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up Java
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '17'
-
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.9'
-
-      - name: Find Android project and build APK
-        id: build
-        shell: bash
-        run: |
-          SETTINGS=$(find . -type f -path '*/android-app/settings.gradle' -print -quit)
-
-          if [ -z "$SETTINGS" ]; then
-            echo "Android project not found!"
-            find . -maxdepth 4 -type f | head -100
-            exit 1
-          fi
-
-          ANDROID_DIR=$(dirname "$SETTINGS")
-          echo "Found Android project: $ANDROID_DIR"
-
-          gradle -p "$ANDROID_DIR" assembleDebug
-
-          APK="$ANDROID_DIR/app/build/outputs/apk/debug/app-debug.apk"
-
-          if [ ! -f "$APK" ]; then
-            echo "APK not generated!"
-            exit 1
-          fi
-
-          mkdir -p "$RUNNER_TEMP/apk"
-          cp "$APK" "$RUNNER_TEMP/apk/india-paper-trading.apk"
-
-      - name: Upload APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: india-paper-trading-debug-apk
-          path: ${{ runner.temp }}/apk/india-paper-trading.apk
-          retention-days: 30
+- name: Build APK
+  working-directory: android-app
+  run: |
+    gradle assembleDebug \
+      --stacktrace \
+      --info \
+      --no-daemon \
+      --console=plain
